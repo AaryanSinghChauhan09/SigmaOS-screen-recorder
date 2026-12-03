@@ -1,4 +1,4 @@
-//! SigmaOS-screen-recorder: screen recording model inspired by Omacom's omareel.
+//! SigmaOS-screen-recorder: screen recording model SigmaOS-native component's omareel.
 //!
 //! Real implementation: recordings, regions, synthetic cursor, auto zooms, camera bubble.
 //! Replaces the 28-line state machine placeholder.
