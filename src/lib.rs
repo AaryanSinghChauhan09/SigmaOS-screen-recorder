@@ -105,6 +105,12 @@ impl ScreenRecorderEngine {
     }
 }
 
+impl Default for ScreenRecorderEngine {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
