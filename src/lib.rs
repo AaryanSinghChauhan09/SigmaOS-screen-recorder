@@ -68,16 +68,26 @@ impl ScreenRecorderEngine {
         }
     }
 
-    pub fn start(&mut self) { self.state = RecordingState::Recording; }
+    pub fn start(&mut self) {
+        self.state = RecordingState::Recording;
+    }
 
-    pub fn stop(&mut self) { self.state = RecordingState::Stopped; }
+    pub fn stop(&mut self) {
+        self.state = RecordingState::Stopped;
+    }
 
-    pub fn pause(&mut self) { self.state = RecordingState::Paused; }
+    pub fn pause(&mut self) {
+        self.state = RecordingState::Paused;
+    }
 
-    pub fn get_state(&self) -> RecordingState { self.state }
+    pub fn get_state(&self) -> RecordingState {
+        self.state
+    }
 
     pub fn add_session(&mut self, session: RecordingSession) -> Result<(), RecorderError> {
-        if session.name.trim().is_empty() { return Err(RecorderError::EmptyName); }
+        if session.name.trim().is_empty() {
+            return Err(RecorderError::EmptyName);
+        }
         let id = session.id.clone();
         if self.sessions.contains_key(&id) {
             return Err(RecorderError::DuplicateSession(id.clone()));
@@ -86,9 +96,13 @@ impl ScreenRecorderEngine {
         Ok(())
     }
 
-    pub fn session_count(&self) -> usize { self.sessions.len() }
+    pub fn session_count(&self) -> usize {
+        self.sessions.len()
+    }
 
-    pub fn get_session(&self, id: &str) -> Option<&RecordingSession> { self.sessions.get(id) }
+    pub fn get_session(&self, id: &str) -> Option<&RecordingSession> {
+        self.sessions.get(id)
+    }
 }
 
 #[cfg(test)]
@@ -110,8 +124,21 @@ mod tests {
     #[test]
     fn test_add_session_aaa() {
         let mut rec = ScreenRecorderEngine::new();
-        let region = ScreenRegion { id: "r1".into(), x: 0, y: 0, width: 1920, height: 1080 };
-        let s = RecordingSession { id: "s1".into(), name: "demo".into(), region, synthetic_cursor: true, auto_zoom: true, camera_bubble: true };
+        let region = ScreenRegion {
+            id: "r1".into(),
+            x: 0,
+            y: 0,
+            width: 1920,
+            height: 1080,
+        };
+        let s = RecordingSession {
+            id: "s1".into(),
+            name: "demo".into(),
+            region,
+            synthetic_cursor: true,
+            auto_zoom: true,
+            camera_bubble: true,
+        };
         rec.add_session(s).unwrap();
         assert_eq!(rec.session_count(), 1);
     }
@@ -119,18 +146,51 @@ mod tests {
     #[test]
     fn test_empty_name_rejected_aaa() {
         let mut rec = ScreenRecorderEngine::new();
-        let region = ScreenRegion { id: "r1".into(), x: 0, y: 0, width: 1920, height: 1080 };
-        let s = RecordingSession { id: "x".into(), name: "".into(), region, synthetic_cursor: true, auto_zoom: true, camera_bubble: true };
+        let region = ScreenRegion {
+            id: "r1".into(),
+            x: 0,
+            y: 0,
+            width: 1920,
+            height: 1080,
+        };
+        let s = RecordingSession {
+            id: "x".into(),
+            name: "".into(),
+            region,
+            synthetic_cursor: true,
+            auto_zoom: true,
+            camera_bubble: true,
+        };
         assert!(rec.add_session(s).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected_aaa() {
         let mut rec = ScreenRecorderEngine::new();
-        let region = ScreenRegion { id: "r1".into(), x: 0, y: 0, width: 1920, height: 1080 };
-        let s = RecordingSession { id: "x".into(), name: "X".into(), region: region.clone(), synthetic_cursor: true, auto_zoom: true, camera_bubble: true };
+        let region = ScreenRegion {
+            id: "r1".into(),
+            x: 0,
+            y: 0,
+            width: 1920,
+            height: 1080,
+        };
+        let s = RecordingSession {
+            id: "x".into(),
+            name: "X".into(),
+            region: region.clone(),
+            synthetic_cursor: true,
+            auto_zoom: true,
+            camera_bubble: true,
+        };
         rec.add_session(s).unwrap();
-        let s2 = RecordingSession { id: "x".into(), name: "X".into(), region, synthetic_cursor: true, auto_zoom: true, camera_bubble: true };
+        let s2 = RecordingSession {
+            id: "x".into(),
+            name: "X".into(),
+            region,
+            synthetic_cursor: true,
+            auto_zoom: true,
+            camera_bubble: true,
+        };
         assert!(rec.add_session(s2).is_err());
     }
 }
