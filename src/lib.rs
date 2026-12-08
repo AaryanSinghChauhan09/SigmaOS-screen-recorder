@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-screen-recorder: screen recording model SigmaOS-native component's omareel.
 //!
 //! Real implementation: recordings, regions, synthetic cursor, auto zooms, camera bubble.

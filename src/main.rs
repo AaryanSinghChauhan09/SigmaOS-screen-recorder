@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-screen-recorder CLI — recording session plans + recorder state.
 //!
 //! Sessions persist at $XDG_DATA_HOME/sigmaos/recorder.json.
