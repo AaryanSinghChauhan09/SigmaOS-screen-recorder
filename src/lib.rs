@@ -17,7 +17,7 @@ pub enum RecordingState {
 }
 
 /// Screen region.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ScreenRegion {
     pub id: String,
     pub x: u32,
@@ -27,7 +27,7 @@ pub struct ScreenRegion {
 }
 
 /// Recording session.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct RecordingSession {
     pub id: String,
     pub name: String,
@@ -102,6 +102,38 @@ impl ScreenRecorderEngine {
 
     pub fn get_session(&self, id: &str) -> Option<&RecordingSession> {
         self.sessions.get(id)
+    }
+
+    /// All sessions sorted by id.
+    pub fn sessions(&self) -> Vec<&RecordingSession> {
+        self.sessions.values().collect()
+    }
+
+    /// Remove a session by id.
+    pub fn remove_session(&mut self, id: &str) -> bool {
+        self.sessions.remove(id).is_some()
+    }
+
+    /// Persist sessions as JSON (recording state is transient).
+    pub fn save(&self, path: &std::path::Path) -> Result<(), String> {
+        let sessions: Vec<&RecordingSession> = self.sessions.values().collect();
+        let json = serde_json::to_string_pretty(&sessions).map_err(|e| e.to_string())?;
+        std::fs::write(path, json).map_err(|e| format!("{}: {e}", path.display()))
+    }
+
+    /// Load sessions saved by [`Self::save`]. Missing file → empty engine.
+    pub fn load(path: &std::path::Path) -> Result<Self, String> {
+        if !path.is_file() {
+            return Ok(Self::new());
+        }
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let sessions: Vec<RecordingSession> =
+            serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+        let mut eng = Self::new();
+        for s in sessions {
+            eng.sessions.insert(s.id.clone(), s);
+        }
+        Ok(eng)
     }
 }
 
