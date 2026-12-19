@@ -1,6 +1,6 @@
 ---
 name: sigmaos-screen-recorder-maintenance
-description: Maintain SigmaOS-screen-recorder (system): Screencast recorder
+description: "Maintain SigmaOS-screen-recorder (system): Screencast recorder"
 ---
 
 # SigmaOS-screen-recorder Maintenance & Parity Skill
