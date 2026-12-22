@@ -19,7 +19,7 @@
 
 ## 2. Connection Status (SigmaOS Fleet Interconnectivity)
 
-- **Provides:** `screen-recorder`, `pipewire-video-capture`, `hardware-encoder-shim`
+- **Provides:** screen-recorder, pipewire-video-capture, hardware-encoder-shim
 - **Consolidation / Suite Status:** Canonical suite `screen` (`SigmaOS-screen-recorder`)
 - **Consolidated Constituents (2):** `SigmaOS-screen-saver`, `SigmaOS-screen-shot`
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
