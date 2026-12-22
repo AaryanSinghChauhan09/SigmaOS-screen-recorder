@@ -4,7 +4,7 @@ Screencast recorder
 
 ## Component contract
 
-- **Provides:** screen-recorder, pipewire-video-capture, hardware-encoder-shim
+- **Provides:** `screen-recorder`, `pipewire-video-capture`, `hardware-encoder-shim`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
