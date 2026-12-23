@@ -3,7 +3,7 @@
 - **Description:** Screencast recorder
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~385 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `screen-recorder`, `pipewire-video-capture`, `hardware-encoder-shim`
 - **Depends on:** `SigmaOS-system`
 
