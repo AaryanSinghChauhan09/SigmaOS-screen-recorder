@@ -1,0 +1,1 @@
+**SigmaOS-screen-recorder** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-screen-recorder) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-screen-recorder/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
