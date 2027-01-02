@@ -1,6 +1,7 @@
 ## SigmaOS-screen-recorder
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-screen-recorder — Development Plan
 - [screen-recorder_Wiki](screen-recorder_Wiki.md) — SigmaOS-screen-recorder Component Wiki
 
 ## Fleet
